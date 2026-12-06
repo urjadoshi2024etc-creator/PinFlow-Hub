@@ -26,10 +26,10 @@ PinFlow Hub is built for **aspiring engineers** who want to see the real side of
 ---
 
 ## 🛠 Tech Stack & Tools
-* **Design:** KiCad (PCB Design), Fusion 360 (3D Modeling)
+* **Design:** KiCad (PCB Design)
 * **Microcontrollers:** ESP32-S3, Arduino, STM32
 * **Software:** C++, Python, Google Apps Script
-* **Hardware:** SMD soldering (0805 focus), Logic Analyzers
+* **Hardware:** SMD soldering (0805 focus)
 
 ---
 
