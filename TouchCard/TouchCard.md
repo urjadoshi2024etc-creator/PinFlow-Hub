@@ -1,5 +1,7 @@
 # 📟 Professional Hardware Interface Card
 
+[![View PCB on KiCanvas](https://hack.club/pcb-badge)](https://kicanvas.org/?repo=https://github.com/UrjaD-21/Engineering_Portfolio/tree/main/Embedded_Systems/PCB_designing/Glowing%20Card/Hardware)
+
 <table>
   <tr>
     <td><img src="https://raw.githubusercontent.com/urjadoshi2024etc-creator/PinFlow-Hub/825182d0a622871cc5c795fa33b702f2ecf3068a/TouchCard/Images/TouchCard_3D%20-%201.png" alt="3D Render Front" width="400"/></td>
