@@ -4,20 +4,26 @@
 #include <TFT_eSPI.h>
 #include <TJpg_Decoder.h>
 
+// Shared SPI chip-select pins (NodeMCU ESP8266: D2 = GPIO4, D8 = GPIO15)
 static constexpr uint8_t TFT_CS_PIN = D2;
-static constexpr uint8_t SD_CS_PIN = D8;
+static constexpr uint8_t SD_CS_PIN  = D8;
 
-static constexpr uint8_t MAX_SLIDES      = 10;
-static constexpr uint32_t SLIDE_DELAY_MS = 4000;
-static constexpr bool     SWAP_RGB_BYTES = true;
-static constexpr bool     INVERT_PANEL   = false;
+// Slideshow settings
+static constexpr uint8_t  MAX_SLIDES      = 10;     // Matches 001.jpg .. 010.jpg
+static constexpr uint32_t SLIDE_DELAY_MS  = 4000;   // 4 seconds per image
+static constexpr bool     SWAP_RGB_BYTES  = true;   // Set false if colors look swapped
+static constexpr bool     INVERT_PANEL    = false;  // Set true if darks/highlights look inverted
 
 TFT_eSPI tft = TFT_eSPI();
 
+// Callback that pushes decoded RGB565 MCU blocks onto the ST7735
 bool tftOutput(int16_t x, int16_t y, uint16_t w, uint16_t h, uint16_t* bitmap) {
+  // Clip blocks that fall outside the 160x128 screen bounds
   if (x >= tft.width() || y >= tft.height()) {
     return true;
   }
+
+  // Ensure SD chip select is deselected while writing to TFT
   digitalWrite(SD_CS_PIN, HIGH);
   tft.pushImage(x, y, w, h, bitmap);
   return true;
@@ -52,14 +58,12 @@ void drawSlide(uint8_t index) {
 
   tft.fillScreen(TFT_BLACK);
 
+  // SD library reads from the SPI bus during drawSdJpg
   selectSdBus();
   JRESULT res = TJpgDec.drawSdJpg(0, 0, path);
   deselectAllSpi();
 
-  Serial.printf("%s (%u B) -> code: %d\n",
-                path,
-                static_cast<unsigned>(fileSize),
-                static_cast<int>(res));
+  Serial.printf("%s (%u B) -> code: %d\n", path, static_cast<unsigned>(fileSize), static_cast<int>(res));
 }
 
 void setup() {
@@ -73,7 +77,7 @@ void setup() {
 
   tft.init();
   tft.invertDisplay(INVERT_PANEL);
-  tft.setRotation(1);
+  tft.setRotation(1);  // Landscape: 160x128
   deselectAllSpi();
   tft.fillScreen(TFT_BLACK);
 
