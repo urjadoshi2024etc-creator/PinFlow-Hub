@@ -202,6 +202,27 @@ The development log checked for baseline JPEG, 8-bit precision, 160 × 128 dimen
 
 The earlier portrait workflow used 128 × 160 and was later replaced by the final landscape 160 × 128 workflow. Keep the dimensions consistent with `tft.setRotation(1)` and the firmware.
 
+### Reusable conversion script
+
+The recorded project used FFmpeg commands in a Fedora Bash terminal, not Python/Pillow. To make that workflow reproducible, this repository includes `scripts/convert_images.sh`.
+
+Run it from the repository root:
+
+```bash
+chmod +x scripts/convert_images.sh
+./scripts/convert_images.sh
+```
+
+By default, it reads JPG/JPEG files from `~/Pictures/wallpapers/` and writes converted files to `~/Pictures/tft_160x128/`. You can override both directories:
+
+```bash
+./scripts/convert_images.sh "$HOME/Pictures/wallpapers" "$HOME/Pictures/tft_160x128"
+```
+
+The script uses FFmpeg's scale filter with Lanczos resampling, `force_original_aspect_ratio=decrease`, black padding to 160 × 128, square sample aspect ratio, and `yuvj420p` JPEG output. It preserves the complete source image rather than cropping it.
+
+**Why a shell script instead of Python?** The original workflow already used FFmpeg from the terminal. Bash automates the batch loop and FFmpeg performs the image conversion. No Python conversion script is evidenced in the development record, so this repository does not falsely claim that Python was used.
+
 ## 7. Numbering and copying images to the card
 
 The sketch expects files in the root directory named exactly:
@@ -380,6 +401,8 @@ esp8266-st7735-desk-frame/
 ├── README.md
 ├── DOCUMENTATION.md
 ├── .gitignore
+├── scripts/
+│   └── convert_images.sh
 └── src/
     └── ST7735_SD_Slideshow.ino
 ```
